@@ -2,7 +2,6 @@
 
 return [
     'dashboard' => 'Dasbor',
-    'identity' => 'Manajemen Pengguna',
     'users' => 'Pengguna',
     'roles' => 'Peran & Izin',
     'settings' => 'Pengaturan Sistem',

@@ -8,8 +8,6 @@ return [
     ],
     'user_detail' => [
         'title' => 'Detail of :name',
-        'description' => 'Manage user accounts, roles, and permissions.',
-        'keywords' => 'user management, users, identity',
     ],
     'role' => [
         'title' => 'Role Management',

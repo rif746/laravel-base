@@ -2,7 +2,6 @@
 
 return [
     'backup' => [
-        'title' => 'System Backup Catalogs',
         'backup_button' => 'Back Up',
         'upload_button' => 'Upload Backup File',
         'upload_modal_title' => 'Upload Backup File',
@@ -12,17 +11,10 @@ return [
         ],
     ],
     'settings' => [
-        'update_title' => 'Update Settings',
         'sections' => [
             'web' => 'Web',
             'general' => 'General',
             'webmaster' => 'Webmaster',
-        ],
-    ],
-    'api' => [
-        'sections' => [
-            'academic' => 'Academic',
-            'admission' => 'Admission',
         ],
     ],
     'audit' => [

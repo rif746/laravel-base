@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Password;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
-new #[Layout('components.layouts.guest', ['title' => 'domains/auth/pages.forgot_password.header'])]
+new #[Layout('components.layouts.guest')]
 #[Seo(title: 'domains/auth/seo.forgot_password.title', description: 'domains/auth/seo.forgot_password.description', keywords: 'domains/auth/seo.forgot_password.keywords')]
 class extends Component
 {

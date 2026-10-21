@@ -5,9 +5,10 @@ return [
         'number' => 'Angka',
         'text_line' => 'Baris Teks',
         'text_area' => 'Area Teks',
-        'select' => 'Pilih',
+        'select' => 'Pilihan',
         'file' => 'Berkas',
         'checkbox' => 'Kotak Centang',
+        'wysiwyg' => 'Editor Teks Kaya',
     ],
     'file_type' => [
         'document' => 'Dokumen',

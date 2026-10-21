@@ -9,8 +9,6 @@ return [
         'current_password' => 'Current Password',
         'new_password' => 'New Password',
         'password_confirmation' => 'Confirm Password',
-        'verified' => 'Verified',
-        'unverified' => 'Unverified',
     ],
     'role' => [
         'name' => 'Role Name',

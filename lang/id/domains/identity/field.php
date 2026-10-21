@@ -9,8 +9,6 @@ return [
         'current_password' => 'Kata Sandi Saat Ini',
         'new_password' => 'Kata Sandi Baru',
         'password_confirmation' => 'Konfirmasi Kata Sandi',
-        'verified' => 'Terverifikasi',
-        'unverified' => 'Belum Terverifikasi',
     ],
     'role' => [
         'name' => 'Nama Peran',

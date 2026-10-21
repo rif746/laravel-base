@@ -2,7 +2,6 @@
 
 return [
     'dashboard' => [
-        'group-name' => 'Dashboard',
         'index' => 'Grants authority to access and view the data summaries on the main application dashboard.',
         'admin' => 'Provides specialized access to the administrator control panel for comprehensive system monitoring.',
         'user' => 'Provides access to a personalized dashboard containing information relevant to general users.',
@@ -24,19 +23,15 @@ return [
         'delete' => 'Provides authority to remove role levels that are no longer required by the system.',
     ],
     'system-setting' => [
-        'group-name' => 'System Setting',
         'manage' => 'Allows to view and manage system setting',
     ],
     'system-backup' => [
-        'group-name' => 'System Backup',
         'manage' => 'Allows to view and manage system backup',
     ],
     'system-log' => [
-        'group-name' => 'System Logs',
         'manage' => 'Provides access to view and restore historical data.',
     ],
     'docs' => [
-        'group-name' => 'Documentations',
         'api' => 'Provides access to view API Documentation.',
     ],
 ];

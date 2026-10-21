@@ -3,9 +3,7 @@
 return [
     'save' => 'Save Changes',
     'cancel' => 'Cancel',
-    'back' => 'Back',
     'close' => 'Close',
-    'create' => 'Create',
     'update' => 'Update',
     'upload' => 'Upload',
     'edit' => 'Edit',

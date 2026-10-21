@@ -1,11 +1,6 @@
 <?php
 
 return [
-    'user_registered' => [
-        'subject' => 'Selamat Datang!',
-        'body' => 'Akun Anda sudah siap.',
-        'action' => 'Masuk',
-    ],
     'governance' => [
         'user_suspended' => [
             'subject' => 'Akun Dinonaktifkan',

@@ -1,10 +1,7 @@
 <?php
 
 return [
-    'id' => 'ID',
     'actions' => 'Aksi',
-    'created_at' => 'Dibuat Pada',
-    'updated_at' => 'Diperbarui Pada',
     'status' => 'Status',
     'system' => 'Sistem',
     'no_data' => 'Tidak Ada Data',

@@ -8,11 +8,6 @@ return [
         UserStatus::ACTIVE->value => 'Active',
         UserStatus::INACTIVE->value => 'Inactive',
     ],
-    'role_type' => [
-        RoleType::SYSTEM_ADMIN->value => 'System Administrator',
-        RoleType::ADMIN->value => 'Administrator',
-        RoleType::USER->value => 'User',
-    ],
     'user_setting_key' => [
         'notification' => 'Notification',
         'language' => 'Language',

@@ -3,9 +3,7 @@
 return [
     'save' => 'Simpan Perubahan',
     'cancel' => 'Batal',
-    'back' => 'Kembali',
     'close' => 'Tutup',
-    'create' => 'Buat',
     'update' => 'Perbarui',
     'upload' => 'Unggah',
     'edit' => 'Ubah',

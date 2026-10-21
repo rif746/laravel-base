@@ -8,8 +8,6 @@ return [
     ],
     'user_detail' => [
         'title' => 'Detail dari :name',
-        'description' => 'Kelola akun pengguna, peran, dan izin.',
-        'keywords' => 'manajemen pengguna, pengguna, identitas',
     ],
     'role' => [
         'title' => 'Manajemen Peran',

@@ -8,6 +8,7 @@ return [
         'select' => 'Select',
         'file' => 'File',
         'checkbox' => 'Checkbox',
+        'wysiwyg' => 'Rich Text Editor',
     ],
     'file_type' => [
         'document' => 'Document',

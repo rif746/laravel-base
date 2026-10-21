@@ -1,11 +1,6 @@
 <?php
 
 return [
-    'user_registered' => [
-        'subject' => 'Welcome!',
-        'body' => 'Your account is ready.',
-        'action' => 'Login',
-    ],
     'governance' => [
         'user_suspended' => [
             'subject' => 'Account Suspended',

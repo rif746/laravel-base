@@ -2,7 +2,6 @@
 
 return [
     'dashboard' => [
-        'group-name' => 'Dasbor',
         'index' => 'Memberikan wewenang untuk mengakses dan melihat ringkasan data pada dasbor utama aplikasi.',
         'admin' => 'Memberikan akses khusus ke panel kontrol administrator untuk pemantauan sistem yang komprehensif.',
         'user' => 'Memberikan akses ke dasbor pribadi yang berisi informasi yang relevan bagi pengguna umum.',
@@ -24,19 +23,15 @@ return [
         'delete' => 'Memberikan wewenang untuk menghapus tingkat peran yang tidak lagi diperlukan oleh sistem.',
     ],
     'system-setting' => [
-        'group-name' => 'Pengaturan Sistem',
         'manage' => 'Memberikan akses pengaturan sistem.',
     ],
     'system-backup' => [
-        'group-name' => 'Cadangkan Sistem',
         'manage' => 'Memberikan akses untuk membuat cadangan dan memulihkan sistem.',
     ],
     'system-log' => [
-        'group-name' => 'Log Sistem',
         'manage' => 'Memberikan akses untuk melihat dan memulihkan data historis.',
     ],
     'docs' => [
-        'group-name' => 'Dokumentasi',
         'api' => 'Memberikan akses untuk melihat Dokumentasi API.',
     ],
 ];

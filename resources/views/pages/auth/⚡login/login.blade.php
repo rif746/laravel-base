@@ -19,7 +19,7 @@
                 <!-- Page Title & Subtitle -->
                 <div class="text-center mb-3">
                     <h1 class="fw-bold text-body fs-4 mb-1">
-                        {{ __($title ?? config('seotools.meta.defaults.title')) }}
+                        {{ __('domains/auth/pages.login.header') }}
                     </h1>
                     <p class="text-body-secondary small mb-0">
                         {{ __('domains/auth/pages.login.welcome_subtitle') }}
