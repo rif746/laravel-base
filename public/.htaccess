@@ -18,6 +18,9 @@
     RewriteCond %{REQUEST_URI} (.+)/$
     RewriteRule ^ %1 [L,R=301]
 
+    RewriteCond %{ENV:LOCAL_DEV} !^1$
+    RewriteCond %{ENV:REDIRECT_LOCAL_DEV} !^1$
+
     # Cloudflare
     RewriteCond %{HTTP:CF-RAY} ^$
     RewriteCond %{HTTP:CF-CONNECTING-IP} ^$

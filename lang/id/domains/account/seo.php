@@ -2,8 +2,8 @@
 
 return [
     'profile' => [
-        'title' => 'Informasi Profil',
-        'description' => 'Perbarui informasi profil dan alamat email akun Anda.',
-        'keywords' => 'profil, pengaturan akun, pembaruan email',
+        'title' => 'Profil',
+        'description' => 'Lihat dan kelola profil akun Anda.',
+        'keywords' => 'profil, akun, informasi pribadi',
     ],
 ];

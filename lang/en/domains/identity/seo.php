@@ -2,16 +2,16 @@
 
 return [
     'user' => [
-        'title' => 'User Management',
-        'description' => 'Manage user accounts, roles, and permissions.',
-        'keywords' => 'user management, users, identity',
-    ],
-    'user_detail' => [
-        'title' => 'Detail of :name',
+        'title' => 'Users',
+        'description' => 'Manage user accounts, access, and status.',
+        'keywords' => 'users, accounts, access, identity management',
     ],
     'role' => [
-        'title' => 'Role Management',
-        'description' => 'Manage user roles and permissions.',
-        'keywords' => 'role management, roles, permissions, identity',
+        'title' => 'Roles',
+        'description' => 'Manage roles and permissions for user accounts.',
+        'keywords' => 'roles, permissions, access control, identity management',
+    ],
+    'user_detail' => [
+        'title' => 'User Details',
     ],
 ];

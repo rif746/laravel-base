@@ -2,15 +2,9 @@
 
 use App\Attributes\Ui\Seo;
 use App\Domains\Identity\Actions\Authentication\AuthenticateUser;
-use App\Domains\Identity\DTOs\Authentication\AuthenticateUserDTO;
-use App\Domains\Identity\Events\Authentication\UserLoggedIn;
 use App\Http\Concerns\WithRateLimiting;
 use App\Livewire\Concerns\HasSeoAttributes;
 use App\Livewire\Forms\Auth\LoginForm;
-use Illuminate\Auth\Events\Lockout;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\RateLimiter;
-use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
@@ -36,8 +30,11 @@ class extends Component
         );
 
         try {
-            $authenticateUser->execute($this->form->toDto());
-        } catch (InvalidArgumentException|DomainException $e) {
+            $authenticateUser->execute($this->form->toDto(extraData: [
+                'ipAddress' => request()->getClientIp(),
+                'userAgent' => request()->userAgent(),
+            ]));
+        } catch (Exception $e) {
             // Hit limiter on authentication failure
             $this->hitRateLimiter($this->form->email);
 

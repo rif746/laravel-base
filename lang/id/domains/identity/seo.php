@@ -2,16 +2,16 @@
 
 return [
     'user' => [
-        'title' => 'Manajemen Pengguna',
-        'description' => 'Kelola akun pengguna, peran, dan izin.',
-        'keywords' => 'manajemen pengguna, pengguna, identitas',
-    ],
-    'user_detail' => [
-        'title' => 'Detail dari :name',
+        'title' => 'Pengguna',
+        'description' => 'Kelola akun, akses, dan status pengguna.',
+        'keywords' => 'pengguna, akun, akses, pengelolaan identitas',
     ],
     'role' => [
-        'title' => 'Manajemen Peran',
-        'description' => 'Kelola peran pengguna dan izin.',
-        'keywords' => 'manajemen peran, peran, izin, identitas',
+        'title' => 'Peran',
+        'description' => 'Kelola peran dan izin untuk akun pengguna.',
+        'keywords' => 'peran, izin, kontrol akses, pengelolaan identitas',
+    ],
+    'user_detail' => [
+        'title' => 'Detail Pengguna',
     ],
 ];

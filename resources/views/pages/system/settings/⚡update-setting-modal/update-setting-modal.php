@@ -42,7 +42,7 @@ new class extends Component
         $this->settingKey = SystemSettingKey::tryFrom($id);
         $setting = SystemSettings::where('key', $id)
             ->first();
-        if ($this->inputField->type->isFile()) {
+        if ($this->inputField->type->isSelect()) {
             $this->settingValue = $setting->value;
         } else {
             $this->settingValue = $setting?->translated_value ?? '-';

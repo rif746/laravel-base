@@ -2,8 +2,8 @@
 
 return [
     'profile' => [
-        'title' => 'Profile Information',
-        'description' => "Update your account's profile information and email address.",
-        'keywords' => 'profile, account settings, email update',
+        'title' => 'Profile',
+        'description' => 'View and manage your account profile.',
+        'keywords' => 'profile, account, personal information',
     ],
 ];

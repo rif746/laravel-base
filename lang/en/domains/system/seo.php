@@ -1,19 +1,19 @@
 <?php
 
 return [
-    'settings' => [
-        'title' => 'System Settings',
-        'description' => 'System settings and configurations.',
-        'keywords' => 'system, settings, configurations',
+    'audit' => [
+        'title' => 'Audit Log',
+        'description' => 'Review recorded activity and changes in the system.',
+        'keywords' => 'audit log, activity, system events, change history',
     ],
     'backup' => [
-        'title' => 'System Backups',
-        'description' => 'Backup and restore the database and assets.',
-        'keywords' => 'backup, restore, database, asset',
+        'title' => 'Backups',
+        'description' => 'Create, download, restore, and manage system backups.',
+        'keywords' => 'backups, data backup, restore, system maintenance',
     ],
-    'audit' => [
-        'title' => 'System Audit',
-        'description' => 'List of system activities for auditing.',
-        'keywords' => 'audit, restore-data',
+    'settings' => [
+        'title' => 'System Settings',
+        'description' => 'Configure website, localization, webmaster, and social login settings.',
+        'keywords' => 'system settings, website, localization, webmaster, social login',
     ],
 ];

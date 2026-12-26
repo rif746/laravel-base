@@ -20,6 +20,8 @@ return [
         SystemSettingKey::TIMEZONE->value => 'Timezone',
         SystemSettingKey::GOOGLE_TAG_MANAGER_ID->value => 'Google Tag Manager ID',
         SystemSettingKey::GOOGLE_WEBMASTER_ID->value => 'Google Webmaster ID',
+        SystemSettingKey::BING_WEBMASTER_ID->value => 'Bing Webmaster ID',
+        SystemSettingKey::YANDEX_WEBMASTER_ID->value => 'Yandex Webmaster ID',
     ],
     'system_setting_key_options' => [
         'default_language' => [
@@ -31,6 +33,10 @@ return [
             'Asia/Jakarta' => 'Western Indonesia Time (Jakarta)',
             'Asia/Makassar' => 'Central Indonesia Time (Makassar)',
             'Asia/Jayapura' => 'Eastern Indonesia Time (Jayapura)',
+        ],
+        'boolean' => [
+            'enabled' => 'Enabled',
+            'disabled' => 'Disabled',
         ],
     ],
 ];

@@ -5,7 +5,7 @@ return [
     'default_description' => 'Dasar Laravel menggunakan Livewire v4, Bootstrap, dan DataTables.net oleh Syarif Ubaidillah.',
     'dashboard' => [
         'title' => 'Dasbor',
-        'description' => 'Dasbor analitik untuk aplikasi ini.',
-        'keywords' => 'dasbor, analitik, ulasan',
+        'description' => 'Lihat ringkasan akun dan aktivitas sistem Anda.',
+        'keywords' => 'dasbor, ringkasan akun, aktivitas sistem',
     ],
 ];

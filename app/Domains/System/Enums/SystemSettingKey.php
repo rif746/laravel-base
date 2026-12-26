@@ -16,24 +16,31 @@ enum SystemSettingKey: string implements HasLabel, HasSchema
     use HasPredicateMethod;
     use InteractsWithLabels;
 
-    case WEB_NAME = 'web-name';
-    case WEB_DESCRIPTION = 'web-description';
-    case WEB_LOGO = 'web-logo';
-    case WEB_FAVICON = 'web-favicon';
-    case WEB_PHONE = 'web-phone';
-    case WEB_EMAIL = 'web-email';
-    case WEB_ADDRESS = 'web-address';
+    // Web Identity
+    case WEB_NAME = 'web_name';
+    case WEB_DESCRIPTION = 'web_description';
+    case WEB_ADDRESS = 'web_address';
+    case WEB_PHONE = 'web_phone';
+    case WEB_EMAIL = 'web_email';
+    case WEB_LOGO = 'web_logo';
+    case WEB_FAVICON = 'web_favicon';
+
+    // General / Localization
     case DEFAULT_LANGUAGE = 'default_language';
     case TIMEZONE = 'timezone';
-    case GOOGLE_TAG_MANAGER_ID = 'google-tag_manager_id';
-    case GOOGLE_WEBMASTER_ID = 'google-webmaster_id';
+
+    // SEO & Webmaster
+    case GOOGLE_TAG_MANAGER_ID = 'google_tag_manager_id';
+    case GOOGLE_WEBMASTER_ID = 'google_webmaster_id';
+    case BING_WEBMASTER_ID = 'bing_webmaster_id';
+    case YANDEX_WEBMASTER_ID = 'yandex_webmaster_id';
 
     /**
      * Centralized Schema Definitions
      */
     public function schema(): InputSchema
     {
-        $imageRules = ['required', 'file', 'mimetypes:'.implode(',', FileType::IMAGE->mimeType()), 'max:1024'];
+        $imageRules = ['nullable', 'file', 'mimetypes:'.implode(',', FileType::IMAGE->mimeType()), 'max:1024'];
         $imageAttrs = [
             'allow-image-crop' => true,
             'allow-image-resize' => true,
@@ -44,14 +51,15 @@ enum SystemSettingKey: string implements HasLabel, HasSchema
         ];
 
         return match ($this) {
+            // Web Identity
             self::WEB_NAME => InputSchema::make()
                 ->type(InputType::TEXT_LINE)
                 ->label($this->label())
                 ->default('Acme Inc'),
 
             self::WEB_DESCRIPTION => InputSchema::make()
-                ->label($this->label())
-                ->type(InputType::TEXT_AREA),
+                ->type(InputType::TEXT_AREA)
+                ->label($this->label()),
 
             self::WEB_ADDRESS => InputSchema::make()
                 ->type(InputType::TEXT_LINE)
@@ -75,6 +83,7 @@ enum SystemSettingKey: string implements HasLabel, HasSchema
                 ->rules($imageRules)
                 ->attributes($imageAttrs),
 
+            // General
             self::DEFAULT_LANGUAGE => InputSchema::make()
                 ->type(InputType::SELECT)
                 ->default('en')
@@ -95,10 +104,14 @@ enum SystemSettingKey: string implements HasLabel, HasSchema
                     'Asia/Jayapura' => __('domains/system/enum.system_setting_key_options.timezone.Asia/Jayapura'),
                 ]),
 
-            default => InputSchema::make()
-                ->label($this->label())
+            // SEO, Webmaster & Social Credentials
+            self::GOOGLE_TAG_MANAGER_ID,
+            self::GOOGLE_WEBMASTER_ID,
+            self::BING_WEBMASTER_ID,
+            self::YANDEX_WEBMASTER_ID => InputSchema::make()
                 ->type(InputType::TEXT_LINE)
-                ->rules(['nullable', 'string']),
+                ->label($this->label())
+                ->rules(['nullable', 'string', 'max:255']),
         };
     }
 
@@ -107,13 +120,27 @@ enum SystemSettingKey: string implements HasLabel, HasSchema
         return [
             [
                 __('domains/system/pages.settings.sections.web') => [
-                    self::WEB_NAME, self::WEB_DESCRIPTION, self::WEB_ADDRESS,
-                    self::WEB_PHONE, self::WEB_EMAIL, self::WEB_LOGO, self::WEB_FAVICON,
+                    self::WEB_NAME,
+                    self::WEB_DESCRIPTION,
+                    self::WEB_ADDRESS,
+                    self::WEB_PHONE,
+                    self::WEB_EMAIL,
+                    self::WEB_LOGO,
+                    self::WEB_FAVICON,
+                ],
+                __('domains/system/pages.settings.sections.general') => [
+                    self::DEFAULT_LANGUAGE,
+                    self::TIMEZONE,
                 ],
             ],
+
             [
-                __('domains/system/pages.settings.sections.general') => [self::DEFAULT_LANGUAGE, self::TIMEZONE],
-                __('domains/system/pages.settings.sections.webmaster') => [self::GOOGLE_TAG_MANAGER_ID, self::GOOGLE_WEBMASTER_ID],
+                __('domains/system/pages.settings.sections.webmaster') => [
+                    self::GOOGLE_TAG_MANAGER_ID,
+                    self::GOOGLE_WEBMASTER_ID,
+                    self::BING_WEBMASTER_ID,
+                    self::YANDEX_WEBMASTER_ID,
+                ],
             ],
         ];
     }

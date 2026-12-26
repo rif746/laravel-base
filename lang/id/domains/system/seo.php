@@ -1,19 +1,19 @@
 <?php
 
 return [
-    'settings' => [
-        'title' => 'Pengaturan Sistem',
-        'description' => 'Pengaturan dan konfigurasi sistem.',
-        'keywords' => 'sistem, pengaturan, konfigurasi',
+    'audit' => [
+        'title' => 'Log Audit',
+        'description' => 'Tinjau aktivitas dan perubahan yang tercatat di sistem.',
+        'keywords' => 'log audit, aktivitas, peristiwa sistem, riwayat perubahan',
     ],
     'backup' => [
-        'title' => 'Cadangan Sistem',
-        'description' => 'Cadangkan dan pulihkan basis data serta aset.',
-        'keywords' => 'cadangan, pemulihan, basis data, aset',
+        'title' => 'Cadangan',
+        'description' => 'Buat, unduh, pulihkan, dan kelola cadangan sistem.',
+        'keywords' => 'cadangan, pencadangan data, pemulihan, pemeliharaan sistem',
     ],
-    'audit' => [
-        'title' => 'Audit Sistem',
-        'description' => 'Daftar aktivitasi pada sistem untuk audit.',
-        'keywords' => 'audit, restore-data',
+    'settings' => [
+        'title' => 'Pengaturan Sistem',
+        'description' => 'Konfigurasikan pengaturan situs web, bahasa, webmaster, dan login sosial.',
+        'keywords' => 'pengaturan sistem, situs web, bahasa, webmaster, login sosial',
     ],
 ];
