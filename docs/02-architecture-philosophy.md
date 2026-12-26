@@ -21,71 +21,83 @@ The application is divided by **Business Concepts**, not technical features.
 
 ```text
 app/
-├── Attributes/               <-- PHP 8 Attributes (e.g., #[Seo], #[LayoutData])
-│   ├── Form/
-│   ├── Model/
-│   └── Ui/
+├── Attributes/               <-- Form, model, and UI attributes
+│   ├── Form/                 <-- Form attributes
+│   ├── Model/                <-- Model attributes
+│   └── Ui/                   <-- UI attributes
 ├── Console/
-│   ├── Commands/             <-- Custom Artisan commands (DomainMakeCommand, CleanOrphanedFiles)
-│   └── stubs/                <-- Custom code generation stubs
-├── Domains/                  <-- The Vault (Business Logic)
-│   ├── Account/              <-- Business Concept: Profiles & Billing
-│   │   ├── Actions/
-│   │   ├── DTOs/
+│   ├── Commands/             <-- Commands
+│   │   ├── Contracts/        <-- Handler contracts
+│   │   └── Handlers/         <-- Attribute handlers
+│   └── stubs/
+│       ├── domain-datatable/ <-- DataTable stubs
+│       └── domain-make/      <-- Domain and page stubs
+├── Domains/
+│   ├── Account/              <-- Profile management
+│   │   ├── Actions/Profile/
+│   │   ├── DTOs/Profile/
 │   │   ├── Enums/
 │   │   ├── Listeners/
 │   │   ├── Models/
 │   │   └── Providers/
-│   ├── Identity/             <-- Business Concept: Authentication & Users
-│   │   ├── Actions/          <-- Capability-grouped mutations
-│   │   ├── DTOs/             <-- Capability-grouped Data Transfer Objects
+│   ├── Identity/             <-- Users and access
+│   │   ├── Actions/          <-- Identity capabilities
+│   │   ├── DTOs/             <-- Identity data
 │   │   ├── Enums/
-│   │   ├── Events/           <-- Past-tense truths
+│   │   ├── Events/           <-- Identity events
 │   │   ├── Exports/
-│   │   ├── Integration/      <-- External system mappers
-│   │   ├── Listeners/        <-- Active-verb handlers
-│   │   ├── Mail/
-│   │   ├── Models/           <-- User, Role, Permission
+│   │   ├── Integration/Mappers/
+│   │   ├── Listeners/        <-- Identity listeners
+│   │   ├── Mail/Governance/
+│   │   ├── Models/
 │   │   ├── Notifications/
 │   │   ├── Policies/
 │   │   ├── Providers/
-│   │   └── Queries/          <-- Complex Reads
-│   └── System/               <-- Business Concept: Cross-cutting Infrastructure
-│       ├── Actions/
-│       ├── Casts/            <-- Custom Eloquent casts (CastsAttributes)
-│       ├── Concerns/         <-- Domain-specific traits (HasFile)
-│       ├── Console/
+│   │   └── Queries/          <-- Identity queries
+│   └── System/               <-- Shared services
+│       ├── Actions/          <-- System operations
+│       ├── Casts/
+│       ├── Concerns/         <-- Shared behavior
 │       ├── DTOs/
 │       ├── Enums/
 │       ├── Events/
-│       ├── Helpers/          <-- Domain-specific helpers (asset.php)
-│       ├── Jobs/             <-- Domain-specific background jobs
-│       ├── Listeners/
-│       ├── Mail/             <-- Domain-specific mailables
-│       ├── Models/           <-- File, SystemSettings, Backup
-│       ├── Observers/        <-- Eloquent model observers
+│       ├── Helpers/
+│       ├── Jobs/Excel/        <-- Excel jobs
+│       ├── Listeners/        <-- System listeners
+│       ├── Logging/Telegram/ <-- Telegram logging
+│       ├── Mail/Excel/       <-- Excel mail
+│       ├── Models/
+│       ├── Observers/
 │       ├── Policies/
-│       ├── Providers/        <-- SystemServiceProvider
-│       ├── Queries/          <-- GetSystemSettings, GetModelAuditLog
-│       └── Support/          <-- Integration contracts, Registry, ValueObjects
-├── Http/                     <-- The Gateway (HTTP Layer)
+│       ├── Providers/
+│       ├── Queries/
+│       └── Support/          <-- Shared support
+├── Http/                     <-- HTTP layer
+│   ├── Concerns/
 │   ├── Controllers/
-│   │   ├── Api/              <-- Versioned API controllers
-│   │   └── Web/              <-- Web controllers (Auth, Identity, Account)
-│   ├── DataTables/           <-- Livewire DataTable configurations
-│   ├── Ingestion/            <-- Excel Import/Ingestion classes
-│   ├── Middleware/           <-- HandlePreferredLanguage, HandleSeoSetting, etc.
-│   ├── Requests/             <-- API and Web form requests
-│   └── Resources/            <-- API resources (LookupResource, SuccessResource, etc.)
-├── Livewire/                 <-- Livewire Components & Forms
-│   ├── Concerns/             <-- Shared Livewire traits (WithModal, WithToast)
-│   └── Forms/                <-- Livewire Form Objects
-├── Providers/                <-- AppServiceProvider, UiServiceProvider
-└── UI/                       <-- UI-specific logic
-    ├── Actions/              <-- UI-layer actions (SetSeoMetadata, ApplyLayoutMetadata)
-    ├── Enums/                <-- UI-specific enums (FileType, InputType)
-    └── Support/              <-- UI helper classes (LayoutState, StyledExport)
+│   │   ├── Api/V1/           <-- API controllers
+│   │   └── Web/              <-- Web controllers
+│   ├── DataTables/           <-- DataTables
+│   ├── Ingestion/Excel/Identity/ <-- Excel imports
+│   ├── Middleware/
+│   ├── Requests/
+│   │   ├── Api/Identity/
+│   │   └── V1/Authentication/
+│   └── Resources/
+│       ├── Api/V1/Authentication/
+│       ├── Identity/
+│       └── Support/
+├── Livewire/                 <-- Forms and components
+│   ├── Concerns/Form/
+│   └── Forms/                <-- Livewire forms
+├── Providers/                <-- Service providers
+└── UI/                       <-- UI support
+    ├── Actions/
+    ├── Enums/                <-- UI enums
+    └── Support/              <-- UI utilities
 ```
+
+The current domains are intentionally scoped to what they implement: `Account` manages profiles, `Identity` owns user identity and access, and `System` provides shared platform capabilities. When adding a domain, create it with `php artisan domain:new {Domain}` and place its business logic under `app/Domains/{Domain}/`.
 
 ---
 
@@ -100,7 +112,7 @@ Domain names are **Business Concepts**, not technical layers. They must be a sin
 | ✅ Correct | ❌ Wrong | Why |
 |---|---|---|
 | `Identity` | `Users` | Identity covers auth, roles, and user lifecycle — not just a table |
-| `Account` | `Profile` | Account owns the full user account surface, not one model |
+| `Account` | `Profile` | Account names the account/profile context, not just a table |
 | `System` | `Utils` / `Helpers` | System is a real bounded context for cross-cutting infrastructure |
 
 ### 3.2 Capability Folders (Action / DTO / Event / Listener subdirectories)

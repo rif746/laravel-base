@@ -16,7 +16,7 @@ php artisan domain:make {type} {domain} {name} [options]
 
 ### Argumen
 
-* `type`: Jenis file yang mau dibuat. Lihat tabel di bawah untuk semua tipe yang didukung.
+* `type`: Jenis file yang mau dibuat. Lihat tabel di bawah untuk tipe yang terdaftar dan batasan yang diketahui.
 * `domain`: Nama Domain-nya (misal, `Identity`, `Account`, `System`).
 * `name`: Nama kelasnya. Bisa pake sub-direktori (misal, `Management/ProvisionNewUser`).
 
@@ -26,9 +26,9 @@ php artisan domain:make {type} {domain} {name} [options]
 * `--migration`: Bikin file migrasi database sekalian (buat Model).
 * `--policy`: Bikin policy sekalian (buat Model).
 * `--all`: Bikin factory, migrasi, dan policy sekaligus (buat Model).
-* `--model=`: Hubungin kelas ekspor sama model Eloquent (buat Export), atau set hint `@implements` (buat Cast).
+* `--model=`: Menghubungkan Export yang dibuat dengan model Eloquent. Opsi ini tidak digunakan oleh tipe generator lainnya.
 
-### Tipe yang Didukung
+### Tipe Generator yang Terdaftar
 
 | Tipe | Direktori Output | Auto-suffix | Catatan |
 |---|---|---|---|
@@ -47,19 +47,16 @@ php artisan domain:make {type} {domain} {name} [options]
 | `relationship-provider` | `Providers/` | — | Siap pakai untuk binding `resolveRelationUsing()` lintas-domain |
 | `view-provider` | `Providers/` | — | Siap pakai dengan contoh View Composer |
 | `export` | `Exports/` | — | Support `--model=` |
+| `integration` | `Integration/` | — | |
 | `mapper` | `Integration/Mappers/` | `DataMapper` | Implement `DataPayloadMapper`; sub-direktori tetap |
 | `mailable` | `Mail/` | — | |
-| `cast` | `Casts/` | — | Implement `CastsAttributes`; gunakan `--model=NamaVO` untuk hint bertipe |
-| `value-object` | `Support/ValueObjects/` | — | Implement `Stringable`; sub-direktori tetap |
-| `registry` | `Support/Registry/` | `Registry` | Registry statis dengan `register()`, `all()`, `flush()`; sub-direktori tetap |
-| `observer` | `Observers/` | `Observer` | Observer Eloquent dengan hook `created`, `updated`, `deleted`, `restored` |
-| `integration-interface` | `Support/Integration/` | — | Scaffold `interface` PHP; sub-direktori tetap |
+| `input-schema` | `Support/Schemas/` | — | Sudah terdaftar di command, tetapi generator gagal karena `input-schema.stub` belum tersedia. |
 
 ---
 
 ## 2. Perintah `domain:datatable`
 
-Menghasilkan class service Yajra DataTable di dalam `app/Http/DataTables/{Domain}/` dan index Blade view yang sesuai di dalam `resources/views/pages/{domainLower}/{capability}/`.
+Menghasilkan class service Yajra DataTable di dalam `app/Http/DataTables/{Domain}/` dan index Blade view di dalam `resources/views/pages/{domainLower}/{pluralCapability}/`.
 
 ### Signature
 
@@ -71,7 +68,7 @@ php artisan domain:datatable {name} {domain} [--model=]
 
 ## 3. Perintah `domain:make-page`
 
-Menghasilkan Blade view atau komponen Livewire modal yang terpadu di dalam `resources/views/pages/{domain}/{capability}/`.
+Menghasilkan Blade view atau komponen Livewire modal yang terpadu di dalam `resources/views/pages/{domainLower}/{capabilityLower}/`.
 
 ### Signature
 
@@ -95,7 +92,23 @@ php artisan domain:new {domain}
 
 ---
 
-## 5. Tujuan & Penggunaan Domain Providers
+## 5. Pemeriksaan Terjemahan (`lang:check`)
+
+Perintah `lang:check` memindai file aplikasi, route, dan view untuk mencari key terjemahan, lalu membandingkannya dengan file locale yang dipilih.
+
+```bash
+php artisan lang:check [locale] [options]
+```
+
+* Secara default, perintah melaporkan key yang dipakai di kode tetapi belum ada di file locale. Gunakan `--fix` untuk menambahkan nilai placeholder; `--dry-run` menampilkan perubahan tanpa menulis file.
+* Gunakan `--unused` untuk melaporkan key yang didefinisikan tetapi tidak dipakai, atau `--purge` untuk menghapusnya. Karena `--purge` mengubah file terjemahan, tinjau dulu dengan `--dry-run`.
+* Gunakan `--all-locales` untuk memproses semua locale dan `--skip=path` untuk mengecualikan path tambahan. `--force` melewati konfirmasi sebelum menulis file.
+
+Contoh: `php artisan lang:check id --unused --dry-run` menampilkan pratinjau key tidak terpakai untuk Bahasa Indonesia.
+
+---
+
+## 6. Tujuan & Penggunaan Domain Providers
 
 Biar logika bisnis nggak kecampur sama urusan tampilan atau relasi antar-domain, setiap modul domain pake hierarki Service Provider bertingkat:
 
@@ -114,13 +127,13 @@ Biar logika bisnis nggak kecampur sama urusan tampilan atau relasi antar-domain,
 
 ---
 
-## 6. Custom Stub (Template Kode)
+## 7. Custom Stub (Template Kode)
 
 Semua template `domain:make` ada di folder `app/Console/stubs/domain-make/` dalam bentuk file `.stub`. Kamu bebas edit file-file ini kalo mau ngerubah *boilerplate* default-nya biar makin pas sama kebutuhan proyekmu.
 
 ---
 
-## 7. Strategi Pengujian (Testing) Pest PHP
+## 8. Strategi Pengujian (Testing) Pest PHP
 
 Kita pake [Pest PHP](https://pestphp.com) buat ngetes kode. Silakan cek [TESTING.md](../TESTING.md) buat referensi perintah cepat.
 

@@ -16,7 +16,7 @@ php artisan domain:make {type} {domain} {name} [options]
 
 ### Arguments
 
-* `type`: The file type to generate. See the table below for all supported types.
+* `type`: The file type to generate. See the table below for all registered types and any known limitations.
 * `domain`: The target Domain folder (e.g., `Identity`, `Account`, `System`).
 * `name`: The class name. Supports sub-directory grouping (e.g., `Management/ProvisionNewUser`).
 
@@ -26,9 +26,9 @@ php artisan domain:make {type} {domain} {name} [options]
 * `--migration`: Generates a database migration file (Models only).
 * `--policy`: Generates an associated policy (Models only).
 * `--all`: Generates a factory, migration, and policy together (Models only).
-* `--model=`: Associates the export with an Eloquent model (Exports), or sets the `@implements` hint for the value-object type (Casts).
+* `--model=`: Associates a generated Export with an Eloquent model. It is not used by other generated types.
 
-### Supported Types
+### Registered Generator Types
 
 | Type | Output Directory | Auto-suffix | Notes |
 |---|---|---|---|
@@ -47,19 +47,16 @@ php artisan domain:make {type} {domain} {name} [options]
 | `relationship-provider` | `Providers/` | — | Pre-wired for `resolveRelationUsing()` cross-domain bindings |
 | `view-provider` | `Providers/` | — | Pre-wired with a View Composer example |
 | `export` | `Exports/` | — | Supports `--model=` |
+| `integration` | `Integration/` | — | |
 | `mapper` | `Integration/Mappers/` | `DataMapper` | Implements `DataPayloadMapper`; lives in fixed sub-directory |
 | `mailable` | `Mail/` | — | |
-| `cast` | `Casts/` | — | Implements `CastsAttributes`; use `--model=ValueObjectClass` for typed hint |
-| `value-object` | `Support/ValueObjects/` | — | Implements `Stringable`; lives in fixed sub-directory |
-| `registry` | `Support/Registry/` | `Registry` | Static registry with `register()`, `all()`, `flush()`; fixed sub-directory |
-| `observer` | `Observers/` | `Observer` | Eloquent observer with `created`, `updated`, `deleted`, `restored` hooks |
-| `integration-interface` | `Support/Integration/` | — | PHP `interface` scaffold; lives in fixed sub-directory |
+| `input-schema` | `Support/Schemas/` | — | Registered in the command, but generation currently fails because `input-schema.stub` is missing. |
 
 ---
 
 ## 2. The `domain:datatable` Command
 
-Generates a Yajra DataTable service class inside `app/Http/DataTables/{Domain}/` and a corresponding index Blade view inside `resources/views/pages/{domainLower}/{capability}/`.
+Generates a Yajra DataTable service class inside `app/Http/DataTables/{Domain}/` and an index Blade view inside `resources/views/pages/{domainLower}/{pluralCapability}/`.
 
 ### Signature
 
@@ -71,7 +68,7 @@ php artisan domain:datatable {name} {domain} [--model=]
 
 ## 3. The `domain:make-page` Command
 
-Generates a Blade view or a unified Livewire modal component inside `resources/views/pages/{domain}/{capability}/`.
+Generates a Blade view or a unified Livewire modal component inside `resources/views/pages/{domainLower}/{capabilityLower}/`.
 
 ### Signature
 
@@ -95,7 +92,23 @@ php artisan domain:new {domain}
 
 ---
 
-## 5. Purpose & Usage of Domain Providers
+## 5. Translation Maintenance (`lang:check`)
+
+The `lang:check` command scans application, route, and view files for translation keys and compares them with the selected locale files.
+
+```bash
+php artisan lang:check [locale] [options]
+```
+
+* By default, it reports keys used in code but missing from the locale files. Use `--fix` to add placeholder values; `--dry-run` previews changes before writing.
+* Use `--unused` to report defined keys that are not referenced in scanned code, or `--purge` to remove them. `--purge` changes translation files, so preview with `--dry-run` first.
+* Use `--all-locales` to process every locale, and `--skip=path` to exclude additional paths. `--force` skips confirmation before writing.
+
+Example: `php artisan lang:check id --unused --dry-run` previews unused keys for Indonesian.
+
+---
+
+## 6. Purpose & Usage of Domain Providers
 
 To keep business logic decoupled from presentation layer gluing and cross-domain relational imports, domain modules utilize a tiered Service Provider hierarchy:
 
@@ -114,13 +127,13 @@ To keep business logic decoupled from presentation layer gluing and cross-domain
 
 ---
 
-## 6. Customizing Generators (Stubs)
+## 7. Customizing Generators (Stubs)
 
 All `domain:make` templates are stored as `.stub` files in `app/Console/stubs/domain-make/`. You can freely edit these stubs to customize the default boilerplate for your project's specific needs (e.g., changing the default methods in a Repository or adjusting the strict typing in a DTO).
 
 ---
 
-## 7. Pest PHP Testing Strategies
+## 8. Pest PHP Testing Strategies
 
 We use [Pest PHP](https://pestphp.com) for our test suite. See also [TESTING.md](../TESTING.md) for quick command reference.
 

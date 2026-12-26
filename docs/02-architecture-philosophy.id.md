@@ -21,71 +21,83 @@ Aplikasi ini dibagi berdasarkan **Konsep Bisnis**, bukan fitur teknis.
 
 ```text
 app/
-├── Attributes/               <-- Atribut PHP 8 (misal, #[Seo], #[LayoutData])
-│   ├── Form/
-│   ├── Model/
-│   └── Ui/
+├── Attributes/               <-- Atribut form, model, dan UI
+│   ├── Form/                 <-- Atribut form
+│   ├── Model/                <-- Atribut model
+│   └── Ui/                   <-- Atribut UI
 ├── Console/
-│   ├── Commands/             <-- Perintah Artisan kustom (DomainMakeCommand, CleanOrphanedFiles)
-│   └── stubs/                <-- Stub buat generate kode
-├── Domains/                  <-- The Vault (Logika Bisnis)
-│   ├── Account/              <-- Konsep Bisnis: Profil & Tagihan
-│   │   ├── Actions/
-│   │   ├── DTOs/
+│   ├── Commands/             <-- Perintah aplikasi
+│   │   ├── Contracts/        <-- Kontrak handler
+│   │   └── Handlers/         <-- Handler atribut
+│   └── stubs/
+│       ├── domain-datatable/ <-- Stub DataTable
+│       └── domain-make/      <-- Stub domain dan halaman
+├── Domains/
+│   ├── Account/              <-- Pengelolaan profil
+│   │   ├── Actions/Profile/
+│   │   ├── DTOs/Profile/
 │   │   ├── Enums/
 │   │   ├── Listeners/
 │   │   ├── Models/
 │   │   └── Providers/
-│   ├── Identity/             <-- Konsep Bisnis: Autentikasi & User
-│   │   ├── Actions/          <-- Mutasi data
-│   │   ├── DTOs/             <-- Data Transfer Objects
+│   ├── Identity/             <-- Pengguna dan akses
+│   │   ├── Actions/          <-- Aksi Identity
+│   │   ├── DTOs/             <-- Data Identity
 │   │   ├── Enums/
-│   │   ├── Events/           <-- Sesuatu yang udah terjadi
+│   │   ├── Events/           <-- Event Identity
 │   │   ├── Exports/
-│   │   ├── Integration/      <-- Mapper sistem luar
-│   │   ├── Listeners/        <-- Yang nanggapin event
-│   │   ├── Mail/
-│   │   ├── Models/           <-- User, Role, Permission
+│   │   ├── Integration/Mappers/
+│   │   ├── Listeners/        <-- Listener Identity
+│   │   ├── Mail/Governance/
+│   │   ├── Models/
 │   │   ├── Notifications/
 │   │   ├── Policies/
 │   │   ├── Providers/
-│   │   └── Queries/          <-- Baca data yang ribet
-│   └── System/               <-- Konsep Bisnis: Infrastruktur Umum
-│       ├── Actions/
-│       ├── Casts/            <-- Cast Eloquent kustom (CastsAttributes)
-│       ├── Concerns/         <-- Trait domain (HasFile)
-│       ├── Console/
+│   │   └── Queries/          <-- Query Identity
+│   └── System/               <-- Layanan bersama
+│       ├── Actions/          <-- Aksi System
+│       ├── Casts/
+│       ├── Concerns/         <-- Perilaku bersama
 │       ├── DTOs/
 │       ├── Enums/
 │       ├── Events/
-│       ├── Helpers/          <-- Helper domain (asset.php)
-│       ├── Jobs/             <-- Background job domain
-│       ├── Listeners/
-│       ├── Mail/             <-- Mailable domain
-│       ├── Models/           <-- File, SystemSettings, Backup
-│       ├── Observers/        <-- Observer model Eloquent
+│       ├── Helpers/
+│       ├── Jobs/Excel/
+│       ├── Listeners/        <-- Listener System
+│       ├── Logging/Telegram/ <-- Logging Telegram
+│       ├── Mail/Excel/       <-- Email Excel
+│       ├── Models/
+│       ├── Observers/
 │       ├── Policies/
-│       ├── Providers/        <-- SystemServiceProvider
-│       ├── Queries/          <-- GetSystemSettings, GetModelAuditLog
-│       └── Support/          <-- Kontrak integrasi, Registry, ValueObjects
-├── Http/                     <-- The Gateway (Lapisan HTTP)
+│       ├── Providers/
+│       ├── Queries/
+│       └── Support/          <-- Dukungan bersama
+├── Http/                     <-- Lapisan HTTP
+│   ├── Concerns/
 │   ├── Controllers/
-│   │   ├── Api/              <-- API controller ber-versi
-│   │   └── Web/              <-- Controller Web (Auth, Identity, Account)
-│   ├── DataTables/           <-- Konfigurasi DataTable Livewire
-│   ├── Ingestion/            <-- Kelas buat impor Excel
-│   ├── Middleware/           <-- HandlePreferredLanguage, HandleSeoSetting, dll.
-│   ├── Requests/             <-- Form request API dan Web
-│   └── Resources/            <-- Resource API (LookupResource, SuccessResource, dll.)
-├── Livewire/                 <-- Komponen & Form Livewire
-│   ├── Concerns/             <-- Trait Livewire (WithModal, WithToast)
-│   └── Forms/                <-- Objek Form Livewire
-├── Providers/                <-- AppServiceProvider, UiServiceProvider
-└── UI/                       <-- Logika khusus UI
-    ├── Actions/              <-- Action di lapisan UI (SetSeoMetadata, ApplyLayoutMetadata)
-    ├── Enums/                <-- Enum khusus UI (FileType, InputType)
-    └── Support/              <-- Helper UI (LayoutState, StyledExport)
+│   │   ├── Api/V1/           <-- Controller API
+│   │   └── Web/              <-- Controller web
+│   ├── DataTables/           <-- DataTable
+│   ├── Ingestion/Excel/Identity/ <-- Impor Excel
+│   ├── Middleware/
+│   ├── Requests/
+│   │   ├── Api/Identity/
+│   │   └── V1/Authentication/
+│   └── Resources/
+│       ├── Api/V1/Authentication/
+│       ├── Identity/
+│       └── Support/
+├── Livewire/                 <-- Form dan komponen
+│   ├── Concerns/Form/
+│   └── Forms/                <-- Form Livewire
+├── Providers/                <-- Service provider
+└── UI/                       <-- Dukungan UI
+    ├── Actions/
+    ├── Enums/                <-- Enum UI
+    └── Support/              <-- Utilitas UI
 ```
+
+Domain yang tersedia dibatasi sesuai implementasinya: `Account` mengelola profil, `Identity` menangani identitas dan akses pengguna, sedangkan `System` menyediakan kemampuan platform bersama. Saat menambahkan domain, gunakan `php artisan domain:new {Domain}` dan letakkan logika bisnisnya di `app/Domains/{Domain}/`.
 
 ---
 
@@ -100,7 +112,7 @@ Nama domain itu **Konsep Bisnis**, bukan lapisan teknis. Pake kata benda tunggal
 | ✅ Bener | ❌ Salah | Alasan |
 |---|---|---|
 | `Identity` | `Users` | Identity itu nyangkut auth, role, dan siklus hidup user — bukan cuma nama tabel. |
-| `Account` | `Profile` | Account itu ngurusin semua soal akun user, bukan cuma satu model. |
+| `Account` | `Profile` | Account menamai konteks akun/profil, bukan cuma satu nama tabel. |
 | `System` | `Utils` / `Helpers` | System itu emang konteks bisnis buat hal-hal teknis yang dipake bareng-bareng. |
 
 ### 3.2 Folder Kapabilitas (Subdirektori Action / DTO / Event / Listener)
