@@ -3,7 +3,6 @@
 namespace App\Http\Ingestion\Excel\Identity;
 
 use App\Domains\Identity\Integration\Mappers\UserDataMapper;
-use App\Domains\Identity\Models\User;
 use App\Domains\System\Actions\Integration\RunGenericImportPipeline;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Collection;
@@ -22,7 +21,6 @@ class UserImport implements ShouldQueue, ToCollection, WithChunkReading, WithHea
         app(RunGenericImportPipeline::class)->execute(
             rows: $rows,
             mapper: app(UserDataMapper::class),
-            modelClass: User::class,
         );
     }
 

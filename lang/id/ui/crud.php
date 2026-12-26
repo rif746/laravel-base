@@ -12,5 +12,7 @@ return [
     ],
     'error' => [
         'generic' => 'Terjadi kesalahan. Silakan coba lagi.',
+        'validation_failed' => 'Data yang dikirim tidak valid.',
+        'forbidden' => 'Anda tidak memiliki izin untuk melakukan tindakan ini.',
     ],
 ];

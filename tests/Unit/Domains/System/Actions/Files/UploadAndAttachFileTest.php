@@ -1,5 +1,6 @@
 <?php
 
+use App\Domains\Identity\Models\User;
 use App\Domains\System\Actions\Files\UploadAndAttachFile;
 use App\Domains\System\DTOs\FileDTO;
 use App\Domains\System\Models\File;
@@ -12,11 +13,12 @@ uses(TestCase::class, RefreshDatabase::class);
 
 test('it uploads and attaches a file', function () {
     Storage::fake('public');
+    $user = User::factory()->create();
 
     $file = UploadedFile::fake()->create('test.txt', 1024, 'text/plain');
     $dto = new FileDTO(
-        modelType: 'User',
-        modelId: '123',
+        modelType: $user->getMorphClass(),
+        modelId: $user->id,
         relationName: 'avatar',
         directory: 'avatars',
         disk: 'public',
@@ -27,7 +29,7 @@ test('it uploads and attaches a file', function () {
     // We expect File::create to be called. Since File is a model, we can mock it or use a database transaction if we had RefreshDatabase
     // Let's use a simple mock for File if possible or just use the database
 
-    $action = new UploadAndAttachFile;
+    $action = app(UploadAndAttachFile::class);
     $result = $action->execute($file, $dto);
 
     expect($result)->toBeInstanceOf(File::class)

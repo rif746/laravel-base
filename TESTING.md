@@ -1,125 +1,54 @@
 # Testing Guide
 
-We use [Pest PHP](https://pestphp.com) for our test suite, providing a clean, expressive syntax for testing our Modular Monolith.
+The project uses [Pest](https://pestphp.com) with Laravel's testing tools. Tests are grouped into Feature, Unit, and Architecture suites, configured in `phpunit.xml`.
 
-## 1. Running Tests
-
-The project includes several pre-configured commands to run the test suite:
-
-- **Run all tests:** `composer test`
-- **Run Feature tests:** `php artisan test --testsuite=Feature`
-- **Run Unit tests:** `php artisan test --testsuite=Unit`
-- **Run Architecture tests:** `php artisan test --testsuite=Architecture`
-
-You can also run specific tests by passing arguments to Artisan:
+## Running Tests
 
 ```bash
-# Run a specific file
-php artisan test tests/Feature/Identity/LoginTest.php
+# Run all configured suites (also clears Laravel's config cache)
+composer test
 
-# Run a specific test method
-php artisan test --filter=test_user_can_login
+# Run one suite
+php artisan test --testsuite=Feature
+php artisan test --testsuite=Unit
+php artisan test --testsuite=Architecture
+
+# Run one file or filter by test name
+php artisan test tests/Feature/Domains/Identity/Actions/AccessControl/CreateSystemRoleTest.php
+php artisan test --filter="creates a system role"
 ```
 
-## 2. Test Directory Structure
+## Test Suites and Setup
 
-Our tests follow a strict directory structure that mirrors the application's domain-based architecture:
+- `tests/Feature/` covers integrated application behavior, including domain actions and HTTP/DataTable adapters. In `tests/Pest.php`, this suite is bound to `Tests\TestCase` and uses `RefreshDatabase`.
+- `tests/Unit/` covers focused behavior. It is not globally configured with the Laravel test case or `RefreshDatabase`; opt into the application or database setup only when the test needs it.
+- `tests/Architecture/` contains Pest architecture rules and does not use the Feature suite's shared database setup.
 
-- `tests/Feature/`: High-level application features. These tests interact with the application like a user (HTTP requests, Livewire components, form submissions).
-- `tests/Unit/`: Low-level logic, helpers, and domain-specific logic. These tests should be fast and have zero external dependencies.
-- `tests/Architecture/`: Ensures the integrity of our Modular Monolith (e.g., verifying that the Domain layer does not depend on the HTTP layer).
+Tests run with the environment configured in `phpunit.xml`: `APP_ENV=testing`, in-memory SQLite, array cache/session/mail, and a synchronous queue. Feature tests using `RefreshDatabase` start from a clean database state.
 
-## 3. Writing Tests
+## Writing Tests
 
-### Base Class
-All tests extend `Tests\TestCase`. This base class sets up the application environment and includes shared traits.
+- Use Pest's `test()` or `it()` style; follow the convention in neighboring files. Existing tests commonly use `test()`.
+- Place tests under the matching suite and mirror the source area where practical, such as `tests/Unit/Domains/...` or `tests/Feature/Domains/...`.
+- Generate a Pest test with `php artisan make:test --pest ExampleTest`; add `--unit` for a unit test.
+- Use model factories for database records and Laravel fakes (such as `Event::fake()`, `Queue::fake()`, or `Notification::fake()`) when asserting framework side effects.
+- Prefer behavior-focused assertions and keep unit tests isolated from unnecessary framework or external-service setup.
 
-### Database Interaction
-By default, Feature tests use the `RefreshDatabase` trait (configured in `tests/Pest.php`). This ensures a clean database state for every test.
-
-### Architectural Rules
-We use architecture tests to prevent "spaghetti code." For example:
-- **Layer Isolation:** The `Domains/` directory must not import anything from `Http/` or `Livewire/`.
-- **Debugging:** Ensure `dd()` or `dump()` calls are not committed to the repository.
-
-### Writing Domain Tests
-When testing a new Domain feature, create a corresponding test file in the `tests/Feature/` or `tests/Unit/` directory.
-
-Example: If you create `app/Domains/Identity/Actions/CreateUser.php`, create a test at `tests/Unit/Domains/Identity/Actions/CreateUserTest.php`.
-
-## 4. Best Practices
-
-- **Test Behavior, Not Implementation:** Focus on what the code does, not how it does it.
-- **Keep Tests Fast:** Unit tests should run in milliseconds. If a test is slow, it might be a candidate for a unit test rather than a feature test.
-- **Use Factories:** Utilize Laravel model factories to generate test data instead of manually creating records.
-- **Mock External Services:** Use dependency injection and interfaces to mock external API calls or email services in your tests.
-
-## 5. Advanced Testing
-
-### Testing Events
-To assert that events are dispatched, use Laravel's `Event` facade:
+Example:
 
 ```php
-use App\Domains\Identity\Events\UserLoggedIn;
-use Illuminate\Support\Facades\Event;
-
-it('dispatches the user logged in event', function () {
-    Event::fake();
-
-    // Perform action
-    $this->post('/login', [...]);
-
-    Event::assertDispatched(UserLoggedIn::class);
+test('returns the expected value', function () {
+    expect(1 + 1)->toBe(2);
 });
 ```
 
-### Testing Jobs
-To assert that jobs are pushed to the queue, use the `Queue` facade:
+## Architecture Rules
 
-```php
-use App\Domains\System\Jobs\NotifyExportReady;
-use Illuminate\Support\Facades\Queue;
+The current tests in `tests/Architecture/` enforce these constraints:
 
-it('queues the export notification job', function () {
-    Queue::fake();
+- Controllers must not use the Account, Identity, or System model classes directly.
+- Domain actions may only be used by the listed delivery, listener, action, and integration layers; actions must not leak into domain models.
+- The System domain must not depend on Identity, except for the specific listener, policy, and provider exclusions in the test.
+- Debug calls such as `dd()`, `dump()`, and `var_dump()` must not remain in application code.
 
-    // Perform action that triggers the job
-    // ...
-
-    Queue::assertPushed(NotifyExportReady::class);
-});
-```
-
-### Testing Notifications
-To test notifications, use the `Notification` facade:
-
-```php
-use App\Domains\Identity\Notifications\WelcomeNotification;
-use Illuminate\Support\Facades\Notification;
-
-it('sends a welcome notification', function () {
-    Notification::fake();
-
-    // Perform action
-    // ...
-
-    Notification::assertSentTo($user, WelcomeNotification::class);
-});
-```
-
-### Mocking
-For services or classes that are dependency-injected, use `mock()` or `spy()`:
-
-```php
-use App\Domains\System\Integration\ExternalApiService;
-
-it('uses the external api service', function () {
-    $this->mock(ExternalApiService::class, function ($mock) {
-        $mock->shouldReceive('call')
-            ->once()
-            ->andReturn(['status' => 'success']);
-    });
-
-    // Run code that uses ExternalApiService
-});
-```
+Update or add an architecture test when introducing a new architectural boundary; keep the documented rule aligned with the corresponding test.

@@ -33,6 +33,8 @@ test('it returns correct validation rules', function () {
     expect(UserSettingKey::LANGUAGE->getSchema()->rules)->toContain('required');
 });
 
-test('it can apply effects', function () {
-    // No effect method in enum anymore? Skipping for now or should I find where it moved?
-})->skip('effect method not found');
+test('it returns the default value directly', function () {
+    expect(UserSettingKey::NOTIFICATION->default())->toBe(0)
+        ->and(UserSettingKey::LANGUAGE->default())->toBe('en')
+        ->and(UserSettingKey::TIMEZONE->default())->toBe('UTC');
+});

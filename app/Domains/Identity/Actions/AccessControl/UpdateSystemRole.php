@@ -3,9 +3,8 @@
 namespace App\Domains\Identity\Actions\AccessControl;
 
 use App\Domains\Identity\DTOs\AccessControl\UpdateRoleDTO;
+use App\Domains\System\Models\Audit;
 use Illuminate\Support\Facades\DB;
-use OwenIt\Auditing\Contracts\Auditable;
-use OwenIt\Auditing\Events\AuditCustom;
 use Spatie\Permission\Contracts\Role;
 use Throwable;
 
@@ -25,15 +24,18 @@ class UpdateSystemRole
         $newPermissions = $role->permissions->pluck('name')->toArray();
 
         if ($newPermissions !== $oldPermissions) {
-            /** @var Auditable $role */
-
-            // Tell Owen-It exactly what to log
-            $role->auditEvent = 'permissions_synced';
-            $role->isCustomEvent = true;
-            $role->auditCustomOld = ['permissions' => implode(', ', $oldPermissions)];
-            $role->auditCustomNew = ['permissions' => implode(', ', $newPermissions)];
-
-            event(new AuditCustom($role));
+            Audit::create([
+                'user_type' => auth()->check() ? get_class(auth()->user()) : null,
+                'user_id' => auth()->id(),
+                'event' => 'permissions_synced',
+                'auditable_type' => $role->getMorphClass(),
+                'auditable_id' => $role->getKey(),
+                'old_values' => ['permissions' => implode(', ', $oldPermissions)],
+                'new_values' => ['permissions' => implode(', ', $newPermissions)],
+                'url' => request()->fullUrl(),
+                'ip_address' => request()->ip(),
+                'user_agent' => request()->userAgent(),
+            ]);
         }
 
         return true;

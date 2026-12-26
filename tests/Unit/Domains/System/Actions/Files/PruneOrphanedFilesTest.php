@@ -11,11 +11,12 @@ uses(TestCase::class, RefreshDatabase::class);
 
 test('it cleans up database and disk orphans', function () {
     Storage::fake('public');
+    $user = User::factory()->create();
 
     // 1. Create a DB orphan: A record in 'files' table that references nothing
     File::create([
-        'fileable_type' => User::class,
-        'fileable_id' => '999', // Non-existent
+        'fileable_type' => $user->getMorphClass(),
+        'fileable_id' => 'missing-user',
         'relation_name' => 'avatar',
         'name' => 'db_orphan.txt',
         'mime_type' => 'text/plain',
@@ -29,9 +30,8 @@ test('it cleans up database and disk orphans', function () {
     Storage::disk('public')->put('orphaned_file.txt', 'content');
 
     // 3. Create a valid file (should not be deleted)
-    $user = User::factory()->create(['id' => '1']);
     File::create([
-        'fileable_type' => User::class,
+        'fileable_type' => $user->getMorphClass(),
         'fileable_id' => $user->id,
         'relation_name' => 'avatar',
         'name' => 'valid.txt',

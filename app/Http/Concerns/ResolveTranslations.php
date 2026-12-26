@@ -3,9 +3,10 @@
 namespace App\Http\Concerns;
 
 use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * @mixin \Illuminate\Http\Resources\Json\JsonResource
+ * @mixin JsonResource
  */
 trait ResolveTranslations
 {

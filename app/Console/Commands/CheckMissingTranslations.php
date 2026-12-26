@@ -71,6 +71,7 @@ REGEX;
     /** Directories (relative to base_path) that are scanned for key usage. */
     protected array $scanPaths = [
         'app',
+        'bootstrap',
         'routes',
         'resources/views',
     ];

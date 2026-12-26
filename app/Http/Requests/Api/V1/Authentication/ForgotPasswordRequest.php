@@ -2,13 +2,11 @@
 
 namespace App\Http\Requests\Api\V1\Authentication;
 
-use App\Domains\Identity\Actions\Passwords\SendPasswordResetLink;
 use App\Domains\Identity\DTOs\Passwords\ForgotPasswordDTO;
 use App\Domains\Identity\Models\User;
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Facades\Password;
 use Illuminate\Validation\Rule;
-use Illuminate\Validation\ValidationException;
 
 class ForgotPasswordRequest extends FormRequest
 {
@@ -23,7 +21,7 @@ class ForgotPasswordRequest extends FormRequest
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array|string>
+     * @return array<string, ValidationRule|array|string>
      */
     public function rules(): array
     {
@@ -32,19 +30,10 @@ class ForgotPasswordRequest extends FormRequest
         ];
     }
 
-    public function sendPasswordReset(SendPasswordResetLink $resetLink): string
+    public function toForgotPasswordDTO(): ForgotPasswordDTO
     {
-        $status = $resetLink->execute(new ForgotPasswordDTO(
+        return new ForgotPasswordDTO(
             email: $this->post('email')
-        ));
-
-
-        if ($status !== Password::RESET_LINK_SENT) {
-            throw ValidationException::withMessages([
-                'email' => __('domains/auth/messages.reset_link_failed')
-            ]);
-        }
-
-        return  __('domains/auth/messages.reset_link_sent');
+        );
     }
 }

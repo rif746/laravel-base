@@ -23,12 +23,13 @@ test('it has correct options for select fields', function () {
 });
 
 test('it identifies images correctly', function () {
-    expect(SystemSettingKey::WEB_LOGO->value === 'web-logo')->toBeTrue()
-        ->and(SystemSettingKey::WEB_FAVICON->value === 'web-favicon')->toBeTrue()
-        ->and(SystemSettingKey::WEB_NAME->value === 'web-name')->toBeTrue();
+    expect(SystemSettingKey::WEB_LOGO->value)->toBe('web_logo')
+        ->and(SystemSettingKey::WEB_FAVICON->value)->toBe('web_favicon')
+        ->and(SystemSettingKey::WEB_NAME->value)->toBe('web_name');
 });
 
-test('it has correct validation for images', function () {
+test('it has optional file validation for images', function () {
     expect(SystemSettingKey::WEB_LOGO->getSchema()->rules)->toContain('file')
-        ->toContain('required');
+        ->toContain('nullable')
+        ->not->toContain('required');
 });

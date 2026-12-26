@@ -3,6 +3,7 @@
 use App\Domains\Identity\Actions\AccessControl\UpdateSystemRole;
 use App\Domains\Identity\DTOs\AccessControl\UpdateRoleDTO;
 use App\Domains\Identity\Models\Role;
+use App\Domains\System\Models\Audit;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Spatie\Permission\Models\Permission;
 
@@ -29,4 +30,12 @@ test('it can update a system role permissions', function () {
     expect($result)->toBeTrue();
     expect($role->hasPermissionTo('test.permission.1'))->toBeFalse()
         ->and($role->hasPermissionTo('test.permission.2'))->toBeTrue();
+
+    $audit = Audit::where('auditable_type', $role->getMorphClass())
+        ->where('auditable_id', $role->getKey())
+        ->where('event', 'permissions_synced')
+        ->firstOrFail();
+
+    expect($audit->old_values)->toBe(['permissions' => 'test.permission.1'])
+        ->and($audit->new_values)->toBe(['permissions' => 'test.permission.2']);
 });

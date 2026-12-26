@@ -17,7 +17,8 @@ class ResetPasswordController extends Controller
      */
     public function __invoke(ResetPasswordRequest $request, ResetUserPassword $resetUserPassword)
     {
-        $message = $request->resetPassword($resetUserPassword);
+        $message = $resetUserPassword->execute($request->toResetPasswordDTO());
+
         return new MessageResource(__($message));
     }
 }

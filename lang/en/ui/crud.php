@@ -12,5 +12,7 @@ return [
     ],
     'error' => [
         'generic' => 'Something went wrong. Please try again.',
+        'validation_failed' => 'The submitted data is invalid.',
+        'forbidden' => 'You are not authorized to perform this action.',
     ],
 ];

@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests\Api\V1\Authentication;
 
-use App\Domains\Identity\Actions\Passwords\ResetUserPassword;
 use App\Domains\Identity\DTOs\Passwords\ResetPasswordDTO;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Password;
@@ -13,8 +12,6 @@ class ResetPasswordRequest extends FormRequest
     /**
      * Determine if the user is authorized to make this request.
      * Validates reset password token existence and expiration.
-     *
-     * @return bool
      */
     public function authorize(): bool
     {
@@ -46,13 +43,13 @@ class ResetPasswordRequest extends FormRequest
         ];
     }
 
-    public function resetPassword(ResetUserPassword $resetUserPassword): string
+    public function toResetPasswordDTO(): ResetPasswordDTO
     {
-        return $resetUserPassword->execute(new ResetPasswordDTO(
+        return new ResetPasswordDTO(
             token: $this->route('token'),
             email: $this->input('email'),
             password: $this->input('password'),
             password_confirmation: $this->input('password_confirmation')
-        ));
+        );
     }
 }

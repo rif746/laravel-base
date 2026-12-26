@@ -3,7 +3,6 @@
 namespace Tests\Unit\Http\Ingestion\Excel\Identity;
 
 use App\Domains\Identity\Integration\Mappers\UserDataMapper;
-use App\Domains\Identity\Models\User;
 use App\Domains\System\Actions\Integration\RunGenericImportPipeline;
 use App\Http\Ingestion\Excel\Identity\UserImport;
 use Illuminate\Support\Collection;
@@ -25,8 +24,7 @@ test('it executes generic import pipeline', function () {
         ->once()
         ->with(
             Mockery::on(fn ($r) => $r === $rows),
-            Mockery::type(UserDataMapper::class),
-            User::class
+            Mockery::type(UserDataMapper::class)
         );
 
     $import = new UserImport;

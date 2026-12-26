@@ -1,25 +1,33 @@
 <?php
 
+use App\Domains\Identity\Models\User;
+use App\Domains\System\Models\Audit;
 use App\Domains\System\Queries\GetModelAuditLog;
-use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-uses(TestCase::class);
+uses(TestCase::class, RefreshDatabase::class);
 
 test('it returns audit logs for a model', function () {
-    $model = Mockery::mock(Model::class);
-    $audits = Mockery::mock(MorphMany::class);
+    $user = User::factory()->createQuietly();
+    $otherUser = User::factory()->createQuietly();
 
-    $model->shouldReceive('audits')->once()->andReturn($audits);
-    $audits->shouldReceive('with')->once()->with('user')->andReturnSelf();
-    $audits->shouldReceive('latest')->once()->andReturnSelf();
-    $audits->shouldReceive('limit')->once()->with(5)->andReturnSelf();
-    $audits->shouldReceive('get')->once()->andReturn(new Collection);
+    $audit = Audit::create([
+        'event' => 'updated',
+        'auditable_type' => $user->getMorphClass(),
+        'auditable_id' => $user->getKey(),
+        'old_values' => ['name' => 'Old name'],
+        'new_values' => ['name' => 'New name'],
+    ]);
+    Audit::create([
+        'event' => 'updated',
+        'auditable_type' => $otherUser->getMorphClass(),
+        'auditable_id' => $otherUser->getKey(),
+    ]);
 
     $query = new GetModelAuditLog;
-    $result = $query->get($model);
+    $result = $query->get($user);
 
-    expect($result)->toBeInstanceOf(Collection::class);
+    expect($result)->toHaveCount(1)
+        ->and($result->first()->id)->toBe($audit->id);
 });
