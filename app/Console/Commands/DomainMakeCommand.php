@@ -119,7 +119,7 @@ class DomainMakeCommand extends Command
 
     protected function buildStub(string $type, string $namespace, string $name, string $domain): string
     {
-        $stubPath = app_path("Console/stubs/domain-make/{$type}.stub");
+        $stubPath = base_path("stubs/domain-make/{$type}.stub");
 
         if (! $this->files->exists($stubPath)) {
             $this->components->error("Stub file not found: [{$stubPath}]");
@@ -216,7 +216,7 @@ PHP;
             return;
         }
 
-        $stubPath = app_path('Console/stubs/domain-make/factory.stub');
+        $stubPath = base_path('stubs/domain-make/factory.stub');
         $stub = $this->files->exists($stubPath) ? $this->files->get($stubPath) : '';
 
         $stub = str_replace(

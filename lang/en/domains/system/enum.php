@@ -34,9 +34,5 @@ return [
             'Asia/Makassar' => 'Central Indonesia Time (Makassar)',
             'Asia/Jayapura' => 'Eastern Indonesia Time (Jayapura)',
         ],
-        'boolean' => [
-            'enabled' => 'Enabled',
-            'disabled' => 'Disabled',
-        ],
     ],
 ];

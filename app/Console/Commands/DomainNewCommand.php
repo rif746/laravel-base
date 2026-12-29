@@ -113,7 +113,7 @@ class DomainNewCommand extends Command
 
     protected function buildFromStub(string $stubName, string $namespace, string $class): string
     {
-        $stubPath = app_path("Console/stubs/domain-make/{$stubName}.stub");
+        $stubPath = base_path("stubs/domain-make/{$stubName}.stub");
 
         if (! $this->files->exists($stubPath)) {
             $this->components->error("Stub file not found: [{$stubPath}]");

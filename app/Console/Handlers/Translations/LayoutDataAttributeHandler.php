@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Console\Commands\Handlers;
+namespace App\Console\Handlers\Translations;
 
-use App\Console\Commands\Contracts\AttributeScanHandler;
+use App\Console\Contracts\AttributeScanHandler;
 
 class LayoutDataAttributeHandler implements AttributeScanHandler
 {
@@ -15,12 +15,12 @@ class LayoutDataAttributeHandler implements AttributeScanHandler
     {
         $keys = [];
 
-        // 1. Ambil 'header' jika berupa kunci translasi
+        // Get 'header' if it is a translation key
         if (isset($arguments['header']) && is_string($arguments['header']) && $this->isTranslationKey($arguments['header'])) {
             $keys[] = $arguments['header'];
         }
 
-        // 2. Ambil breadcrumbs (hanya KEY/LABEL dari array, abaikan URL/Value)
+        // Get breadcrumbs (only KEY/LABEL from array, ignore URL/Value)
         if (isset($arguments['breadcrumbs']) && is_array($arguments['breadcrumbs'])) {
             foreach ($arguments['breadcrumbs'] as $labelKey => $url) {
                 if (is_string($labelKey) && $this->isTranslationKey($labelKey)) {

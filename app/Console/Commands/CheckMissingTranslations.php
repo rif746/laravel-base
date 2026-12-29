@@ -2,9 +2,7 @@
 
 namespace App\Console\Commands;
 
-use App\Console\Commands\Contracts\AttributeScanHandler;
-use App\Console\Commands\Handlers\GenericSeoAttributeHandler;
-use App\Console\Commands\Handlers\LayoutDataAttributeHandler;
+use App\Console\Contracts\AttributeScanHandler;
 use Illuminate\Console\Command;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\File;
@@ -125,9 +123,17 @@ REGEX;
     {
         parent::__construct();
 
-        $this->registerAttributeHandler(new LayoutDataAttributeHandler());
-        $this->registerAttributeHandler(new GenericSeoAttributeHandler('Seo'));
-        $this->registerAttributeHandler(new GenericSeoAttributeHandler('Title'));
+        foreach (config('lang.attribute_handlers', []) as $handlerClass => $arguments) {
+            if (is_int($handlerClass)) {
+                $this->registerAttributeHandler(app($arguments));
+
+                continue;
+            }
+
+            foreach ((array) $arguments as $argument) {
+                $this->registerAttributeHandler(app($handlerClass, ['className' => $argument]));
+            }
+        }
     }
 
     public function registerAttributeHandler(AttributeScanHandler $handler): void
@@ -275,7 +281,7 @@ REGEX;
     // ------------------------------------------------------------------
 
     /**
-     * @return array<int, string> Defined keys that nothing in the codebase uses.
+     * @return array Defined keys that nothing in the codebase uses.
      */
     private function findUnusedKeys(array $langData): array
     {
@@ -346,7 +352,7 @@ REGEX;
     }
 
     /**
-     * @return array<int, string> Every defined key in dot notation (`group.nested.key` or the raw JSON key).
+     * @return array Every defined key in dot notation (`group.nested.key` or the raw JSON key).
      */
     private function flattenLangData(array $langData): array
     {
@@ -367,7 +373,7 @@ REGEX;
      * Flattens an array into dot-notation keys. A list (0..n indexes) is kept as ONE key,
      * because it is consumed as a whole by __('group.key'), which returns the array.
      *
-     * @return array<int, string>
+     * @return array
      */
     private function flattenArray(array $data, string $prefix): array
     {
@@ -580,7 +586,7 @@ REGEX;
      *  - $cond ? 'a.b' : 'a.c'         => both literals are recorded as static keys
      *  - __('key') . ':'               => not dynamic (the concatenation is outside the call)
      *
-     * @return array<int, array{key: string, dynamic: bool}>
+     * @return array
      */
     private function parseFirstArgument(string $content, int $pos): array
     {
@@ -697,7 +703,7 @@ REGEX;
     }
 
     /**
-     * @return array<int, array{0: string, 1: int}> Every string literal as [content, offset].
+     * @return array Every string literal as [content, offset].
      */
     private function extractLiterals(string $content): array
     {
@@ -726,7 +732,7 @@ REGEX;
     /**
      * Runs a pattern against every line.
      *
-     * @return array<int, array{0: array, 1: int}> [regex matches, 1-based line number] for each matching line.
+     * @return array [regex matches, 1-based line number] for each matching line.
      */
     private function matchLines(string $content, string $pattern): array
     {
@@ -882,7 +888,7 @@ REGEX;
     }
 
     /**
-     * @return array<int, string> Every locale that has a directory or a JSON file in the lang path.
+     * @return array Every locale that has a directory or a JSON file in the lang path.
      */
     private function discoverLocales(): array
     {
@@ -977,7 +983,7 @@ REGEX;
      * Dot-notation keys (`group.item`) go to the PHP file of their group, anything else
      * (sentences, spaces, trailing dots, ...) goes to the JSON file.
      *
-     * @return array{0: string, 1: string} [bucket, item]
+     * @return array [bucket, item]
      */
     private function resolveTarget(string $key): array
     {
@@ -1170,7 +1176,7 @@ REGEX;
     /**
      * Splits buckets into files that can be rewritten and PHP files that must be left alone.
      *
-     * @return array{0: array<int, string>, 1: array<int, string>} [writable buckets, skipped file paths]
+     * @return array [writable buckets, skipped file paths]
      */
     private function splitRewritable(string $locale, array $buckets): array
     {

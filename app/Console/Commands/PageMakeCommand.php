@@ -44,7 +44,7 @@ class PageMakeCommand extends Command
 
         $this->files->ensureDirectoryExists($directory);
 
-        $stubPath = app_path('Console/stubs/domain-make/page.stub');
+        $stubPath = base_path('stubs/domain-make/page.stub');
         $stub = $this->files->get($stubPath);
 
         $this->files->put($path, $stub);
@@ -74,12 +74,12 @@ class PageMakeCommand extends Command
         $modelVariable = Str::camel(Str::before($modalName, '-modal'));
 
         // Class
-        $classStub = $this->files->get(app_path('Console/stubs/domain-make/page-modal-class.stub'));
+        $classStub = $this->files->get(base_path('stubs/domain-make/page-modal-class.stub'));
         $classContent = str_replace('{{ modelVariable }}', $modelVariable, $classStub);
         $this->files->put("{$modalDir}/{$modalName}.php", $classContent);
 
         // View
-        $viewStub = $this->files->get(app_path('Console/stubs/domain-make/page-modal-view.stub'));
+        $viewStub = $this->files->get(base_path('stubs/domain-make/page-modal-view.stub'));
         $viewContent = str_replace('{{ modalId }}', $modalName, $viewStub);
         $this->files->put("{$modalDir}/{$modalName}.blade.php", $viewContent);
 

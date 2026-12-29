@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Console\Commands\Handlers;
+namespace App\Console\Handlers\Translations;
 
-use App\Console\Commands\Contracts\AttributeScanHandler;
+use App\Console\Contracts\AttributeScanHandler;
 
 class GenericSeoAttributeHandler implements AttributeScanHandler
 {

@@ -112,7 +112,7 @@ class DataTableMakeCommand extends DataTablesMakeCommand
      */
     protected function getStub(): string
     {
-        return app_path('Console/stubs/domain-datatable/datatable.stub');
+        return base_path('stubs/domain-datatable/datatable.stub');
     }
 
     /**
@@ -169,7 +169,7 @@ class DataTableMakeCommand extends DataTablesMakeCommand
 
         $this->files->ensureDirectoryExists($directory);
 
-        $stub = $this->files->get(app_path('Console/stubs/domain-datatable/datatable-view.stub'));
+        $stub = $this->files->get(base_path('stubs/domain-datatable/datatable-view.stub'));
 
         $modelOption = $this->option('model') ?? $capability;
         $modelData = $this->resolveModel($modelOption, $domain);
