@@ -100,11 +100,13 @@ The `lang:check` command scans application, route, and view files for translatio
 php artisan lang:check [locale] [options]
 ```
 
-* By default, it reports keys used in code but missing from the locale files. Use `--fix` to add placeholder values; `--dry-run` previews changes before writing.
+* By default, it reports keys used in code but missing from the locale files. Use `--fix` to add placeholder values; `--dry-run` previews changes before writing. `--mark=TODO` prefixes the placeholder values created by `--fix` with `TODO`.
 * Use `--unused` to report defined keys that are not referenced in scanned code, or `--purge` to remove them. `--purge` changes translation files, so preview with `--dry-run` first.
 * Use `--all-locales` to process every locale, and `--skip=path` to exclude additional paths. `--force` skips confirmation before writing.
+* Use `--ai` to print a copyable prompt for generating translations for missing keys. During `--purge`, JSON translation keys are left untouched unless `--include-json` is specified; use this carefully because strings referenced by vendor packages are not detected. `--include-json` is only valid with `--purge`.
 
 Example: `php artisan lang:check id --unused --dry-run` previews unused keys for Indonesian.
+Example: `php artisan lang:check id --all-locales --ai` prints an AI prompt for missing translations.
 
 ---
 

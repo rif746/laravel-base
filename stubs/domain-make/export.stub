@@ -29,7 +29,6 @@ class {{ class }} implements FromQuery, WithHeadings, WithMapping, WithStyles, W
 {{ queryBody }}
     }
 
-
     public function headings(): array
     {
         return [

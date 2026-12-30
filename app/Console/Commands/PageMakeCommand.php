@@ -23,14 +23,13 @@ class PageMakeCommand extends Command
 
     public function handle(): int
     {
-        $domain = strtolower($this->argument('domain'));
-        $capability = strtolower($this->argument('capability'));
-        $name = $this->argument('name');
-        $isModal = $this->option('modal');
+        $domain = Str::snake($this->argument('domain'));
+        $capability = Str::snake($this->argument('capability'));
+        $name = Str::snake($this->argument('name'));
 
         $directory = resource_path("views/pages/{$domain}/{$capability}");
 
-        if ($isModal) {
+        if ($this->option('modal')) {
             return $this->handleModal($directory, $name);
         }
 

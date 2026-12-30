@@ -2,7 +2,6 @@
 
 namespace App\Console\Commands;
 
-use Illuminate\Console\GeneratorCommand;
 use Illuminate\Support\Str;
 use Yajra\DataTables\Generators\DataTablesMakeCommand;
 
@@ -143,7 +142,7 @@ class DataTableMakeCommand extends DataTablesMakeCommand
      */
     public function handle()
     {
-        $status = GeneratorCommand::handle();
+        $status = parent::handle();
 
         if ($status !== false) {
             $this->createView();

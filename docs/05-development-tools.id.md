@@ -100,11 +100,13 @@ Perintah `lang:check` memindai file aplikasi, route, dan view untuk mencari key 
 php artisan lang:check [locale] [options]
 ```
 
-* Secara default, perintah melaporkan key yang dipakai di kode tetapi belum ada di file locale. Gunakan `--fix` untuk menambahkan nilai placeholder; `--dry-run` menampilkan perubahan tanpa menulis file.
+* Secara default, perintah melaporkan key yang dipakai di kode tetapi belum ada di file locale. Gunakan `--fix` untuk menambahkan nilai placeholder; `--dry-run` menampilkan perubahan tanpa menulis file. `--mark=TODO` memberi awalan `TODO` pada nilai placeholder yang dibuat oleh `--fix`.
 * Gunakan `--unused` untuk melaporkan key yang didefinisikan tetapi tidak dipakai, atau `--purge` untuk menghapusnya. Karena `--purge` mengubah file terjemahan, tinjau dulu dengan `--dry-run`.
 * Gunakan `--all-locales` untuk memproses semua locale dan `--skip=path` untuk mengecualikan path tambahan. `--force` melewati konfirmasi sebelum menulis file.
+* Gunakan `--ai` untuk menampilkan prompt yang bisa disalin agar AI membuat terjemahan untuk key yang belum ada. Saat memakai `--purge`, key terjemahan JSON tidak dihapus kecuali `--include-json` ditambahkan; gunakan opsi ini dengan hati-hati karena string yang dipakai paket vendor tidak terdeteksi. `--include-json` hanya valid bersama `--purge`.
 
 Contoh: `php artisan lang:check id --unused --dry-run` menampilkan pratinjau key tidak terpakai untuk Bahasa Indonesia.
+Contoh: `php artisan lang:check id --all-locales --ai` menampilkan prompt AI untuk terjemahan yang belum ada.
 
 ---
 

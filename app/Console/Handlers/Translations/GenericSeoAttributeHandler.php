@@ -2,7 +2,7 @@
 
 namespace App\Console\Handlers\Translations;
 
-use App\Console\Contracts\AttributeScanHandler;
+use App\Console\Contracts\Translation\AttributeScanHandler;
 
 class GenericSeoAttributeHandler implements AttributeScanHandler
 {

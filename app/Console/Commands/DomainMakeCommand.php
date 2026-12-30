@@ -9,7 +9,7 @@ use Illuminate\Support\Str;
 class DomainMakeCommand extends Command
 {
     protected $signature = 'domain:make
-        {type   : Type to generate: model, action, dto, enum, event, listener, notification, policy, query, provider, relationship-provider, export, mapper, scope, mailable, input-schema}
+        {type   : Type to generate: model, action, dto, enum, event, listener, notification, policy, query, provider, relationship-provider, export, mapper, scope, mailable, input-schema, form}
         {domain : Domain name, e.g. Identity, Account, System}
         {name   : Class name, supports sub-paths e.g. Backup/DeleteBackup}
         {--factory   : Also generate a factory (model only)}
@@ -41,6 +41,7 @@ class DomainMakeCommand extends Command
         'mapper' => 'Integration/Mappers',
         'mailable' => 'Mail',
         'input-schema' => 'Support/Schemas',
+        'form' => 'Livewire/Forms',
     ];
 
     public function __construct(protected Filesystem $files)
@@ -68,7 +69,9 @@ class DomainMakeCommand extends Command
         }
 
         $subDir = $this->types[$type];
-        $relativeDir = "Domains/{$domain}/{$subDir}";
+        $relativeDir = $type === 'form'
+            ? "{$subDir}/{$domain}"
+            : "Domains/{$domain}/{$subDir}";
 
         if ($type !== 'mapper' && $subPath) {
             $relativeDir .= "/{$subPath}";
@@ -135,11 +138,13 @@ class DomainMakeCommand extends Command
             '{{ factory }}' => '',
         ];
 
-        $replacements = match ($type) {
-            'model' => array_merge($replacements, $this->getModelReplacements($domain, $name)),
-            'export' => array_merge($replacements, $this->getExportReplacements($domain)),
-            default => $replacements,
+        $typeReplacements = match ($type) {
+            'model' => $this->getModelReplacements($domain, $name),
+            'export' => $this->getExportReplacements($domain),
+            default => [],
         };
+
+        $replacements = array_merge($replacements, $typeReplacements);
 
         return str_replace(array_keys($replacements), array_values($replacements), $stub);
     }
@@ -147,14 +152,20 @@ class DomainMakeCommand extends Command
     protected function getModelReplacements(string $domain, string $name): array
     {
         $hasFactory = $this->option('factory') || $this->option('all');
+        $hasPolicy = $this->option('policy') || $this->option('all');
 
         return [
             '{{ factoryImport }}' => $hasFactory
-                ? "\nuse Database\\Factories\\{$domain}\\{$name}Factory;"
+                ? "\nuse Database\\Factories\\{$domain}\\{$name}Factory;\nuse Illuminate\\Database\\Eloquent\\Attributes\\UseFactory;\nuse Illuminate\\Database\\Eloquent\\Factories\\HasFactory;"
                 : '',
             '{{ factory }}' => $hasFactory
-                ? "#[UseFactory({$name}Factory::class)]"
+                ? "\n#[UseFactory({$name}Factory::class)]"
                 : '',
+            '{{ factoryTrait }}' => $hasFactory ? "    use HasFactory;\n" : '',
+            '{{ policyImport }}' => $hasPolicy
+                ? "\nuse App\\Domains\\{$domain}\\Policies\\{$name}Policy;\nuse Illuminate\\Database\\Eloquent\\Attributes\\UsePolicy;"
+                : '',
+            '{{ policy }}' => $hasPolicy ? "\n#[UsePolicy({$name}Policy::class)]" : '',
         ];
     }
 

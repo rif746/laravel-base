@@ -1,15 +1,12 @@
 <?php
 
 namespace {{ namespace }};
-{{ factoryImport }}
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\UseFactory;
-use Illuminate\Database\Eloquent\Model;
 
-#[Fillable([])]
-{{ factory }}
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Model;{{ factoryImport }}{{ policyImport }}
+
+#[Fillable([])]{{ factory }}{{ policy }}
 class {{ class }} extends Model
 {
-    use HasFactory;
+{{ factoryTrait }}
 }

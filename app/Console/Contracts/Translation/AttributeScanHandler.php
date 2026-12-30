@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Console\Contracts;
+namespace App\Console\Contracts\Translation;
 
 interface AttributeScanHandler
 {

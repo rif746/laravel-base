@@ -2,7 +2,7 @@
 
 namespace App\Console\Commands;
 
-use App\Console\Contracts\AttributeScanHandler;
+use App\Console\Contracts\Translation\AttributeScanHandler;
 use Illuminate\Console\Command;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\File;

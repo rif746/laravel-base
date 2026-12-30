@@ -2,13 +2,12 @@
 
 namespace {{ namespace }};
 
- use App\Domains\System\Traits\Enum\HasPredicateMethod;
- use App\UI\Enums\Concerns\InteractsWithLabels;
+use App\Domains\System\Traits\Enum\HasPredicateMethod;
+use App\UI\Enums\Concerns\InteractsWithLabels;
 use App\UI\Enums\Contracts\HasLabel;
 
 enum {{ class }}: string implements HasLabel
 {
-     use HasPredicateMethod;
-     use InteractsWithLabels;
-
+    use HasPredicateMethod;
+    use InteractsWithLabels;
 }

@@ -36,12 +36,13 @@ class DomainNewCommand extends Command
 
         $domainProviderClass = "{$domain}ServiceProvider";
 
-        if (! $this->createDomainProvider($providerDir, $namespace, $domainProviderClass)) {
-            return self::FAILURE;
-        }
-
-        if (! $this->createRelationshipProvider($providerDir, $namespace)) {
-            return self::FAILURE;
+        foreach ([
+            $domainProviderClass => 'domain-provider',
+            'RelationshipServiceProvider' => 'relationship-provider',
+        ] as $class => $stub) {
+            if (! $this->createProvider($providerDir, $namespace, $class, $stub)) {
+                return self::FAILURE;
+            }
         }
 
         $this->registerInBootstrap($domain, $namespace, $domainProviderClass);
@@ -54,27 +55,10 @@ class DomainNewCommand extends Command
         return self::SUCCESS;
     }
 
-    // ─── Generators ──────────────────────────────────────────────────────────
-
-    protected function createDomainProvider(string $dir, string $namespace, string $class): bool
+    protected function createProvider(string $dir, string $namespace, string $class, string $stub): bool
     {
         $path = "{$dir}/{$class}.php";
-        $content = $this->buildFromStub('domain-provider', $namespace, $class);
-
-        if ($content === '') {
-            return false;
-        }
-
-        $this->files->put($path, $content);
-        $this->components->info("Provider [{$path}] created successfully.");
-
-        return true;
-    }
-
-    protected function createRelationshipProvider(string $dir, string $namespace): bool
-    {
-        $path = "{$dir}/RelationshipServiceProvider.php";
-        $content = $this->buildFromStub('relationship-provider', $namespace, 'RelationshipServiceProvider');
+        $content = $this->buildFromStub($stub, $namespace, $class);
 
         if ($content === '') {
             return false;
